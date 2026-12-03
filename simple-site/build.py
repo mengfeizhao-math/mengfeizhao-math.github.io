@@ -5,12 +5,17 @@ import argparse
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'dist'
+HOPFICITY_POSTER = 'files/Mengfei_Zhao_Hopficity_Poster_v7_English.pdf'
+YGGT_POSTER = 'files/poster_for_YGGT.pdf'
+BEIJING_POSTER = 'files/Fan_Wu_Mengfei_Zhao_Beijing_GGT_Poster.pdf'
+PDF_FILES = ['files/Mengfei_Zhao_CV.pdf', HOPFICITY_POSTER, YGGT_POSTER, BEIJING_POSTER]
 OUT.mkdir(exist_ok=True)
 (OUT / 'assets').mkdir(exist_ok=True)
 (OUT / 'files').mkdir(exist_ok=True)
 shutil.copy2(ROOT / 'site.css', OUT / 'assets' / 'site.css')
 shutil.copy2(ROOT.parent / 'assets' / 'portrait.jpg', OUT / 'assets' / 'portrait.jpg')
-shutil.copy2(ROOT.parent / 'files' / 'Mengfei_Zhao_CV.pdf', OUT / 'files' / 'Mengfei_Zhao_CV.pdf')
+for pdf in PDF_FILES:
+    shutil.copy2(ROOT.parent / pdf, OUT / pdf)
 (OUT / '.nojekyll').write_text('')
 
 NAV = [('home','Home','index.html'),('papers','Papers','papers.html'),('talks','Talks','talks.html'),('activities','Activities','activities.html'),('cv','CV','cv.html'),('personal','Personal','personal.html')]
@@ -115,16 +120,34 @@ teaching = [
  ('Fall 2024','Algebraic Topology (graduate course)','Teaching assistant · School of Mathematical Sciences, Fudan University'),
  ('Fall 2024','Algebraic Topology (honors course)','Teaching assistant · School of Mathematical Sciences, Fudan University'),
 ]
+doctoral_forum = (
+    '<a href="https://math.fudan.edu.cn/mathen/main.htm">'
+    'SMS and SCMS Doctoral Research Forum · Fudan University, Shanghai</a>'
+)
+simis_seminar = (
+    '<a href="https://www.simis.cn/">Topology Seminar · SIMIS, Shanghai</a>'
+)
 talks = [
- ('July 2026','Embedding groups into boundedly acyclic groups','<a href="https://science.ybu.edu.cn/info/1199/2193.htm">12th National Young Topologist Forum</a> · Yanbian University, Yanji'),
- ('June 2026','Embedding groups into boundedly acyclic groups','Topology Seminar · SIMIS, Shanghai'),
- ('May 2026','Twisted topological groupoids','Topology Seminar · SIMIS, Shanghai'),
- ('May 2024','An introduction to Thompson groups','Tianyuan Conference on Geometric Group Theory · Online'),
- ('Dec. 2023','Embedding groups into boundedly acyclic groups','Tongji Topology Forum · Tongji University, Shanghai'),
+ ('Nov. 2026','Hopficity of braided and labeled Thompson groups',doctoral_forum),
+ ('July 2026','Embedding groups into boundedly acyclic groups',
+  '<a href="https://science.ybu.edu.cn/info/1199/2193.htm">12th National Young Topologist Forum · College of Science, Yanbian University, Yanji</a>'),
+ ('June 2026','Embedding groups into boundedly acyclic groups',simis_seminar),
+ ('May 2026','Twisted topological groupoids',simis_seminar),
+ ('May 2024','An introduction to Thompson groups',
+  '<a href="https://tianyuan.amss.ac.cn/">Tianyuan Conference on Geometric Group Theory · Online</a>'),
+ ('Dec. 2023','Embedding groups into boundedly acyclic groups',
+  '<a href="https://math.tongji.edu.cn/home/mathen.htm">Tongji Topology Forum · Tongji University, Shanghai</a>'),
 ]
 posters = [
- ('June 2026','Embedding groups into boundedly acyclic groups','<a href="https://sites.google.com/view/yggt2026/home-page">14th Young Geometric Group Theory Conference</a> · KIAS, Seoul'),
- ('June 2025','Generalizations of Thompson groups with applications in group embedding','<a href="https://newsen.pku.edu.cn/events/14732.html">Geometric Group Theory and Related Topics</a> · Peking University, Beijing'),
+ ('Nov. 2026','Hopficity of braided and labeled Thompson groups',
+  f'{doctoral_forum} · <a href="{HOPFICITY_POSTER}">Supplementary poster (PDF)</a>'),
+ ('June 2026','Embedding groups into boundedly acyclic groups',
+  '<a href="https://sites.google.com/view/yggt2026/home-page">'
+  '14th Young Geometric Group Theory Conference · School of Mathematics, KIAS, Seoul</a> · '
+  f'<a href="{YGGT_POSTER}">Poster (PDF)</a>'),
+ ('June 2025','Generalizations of Thompson groups with applications in group embedding (joint with Fan Wu)',
+  '<a href="https://newsen.pku.edu.cn/events/14732.html">Geometric Group Theory and Related Topics · BICMR, Peking University, Beijing</a> · '
+  f'<a href="{BEIJING_POSTER}">Poster (PDF)</a>'),
 ]
 page('talks','Talks','''
 <h1>Talks & posters</h1>
@@ -217,7 +240,7 @@ parser = argparse.ArgumentParser(description='Build Mengfei Zhao’s static webs
 parser.add_argument('--publish', action='store_true', help='Copy the generated site into the repository root for GitHub Pages.')
 args = parser.parse_args()
 if args.publish:
-    deploy_files = [url for _, _, url in NAV] + ['.nojekyll', 'assets/site.css', 'assets/portrait.jpg', 'assets/favicon.svg', 'files/Mengfei_Zhao_CV.pdf'] + [f'{old}/index.html' for old in REDIRECTS]
+    deploy_files = [url for _, _, url in NAV] + ['.nojekyll', 'assets/site.css', 'assets/portrait.jpg', 'assets/favicon.svg'] + PDF_FILES + [f'{old}/index.html' for old in REDIRECTS]
     for name in deploy_files:
         destination = ROOT.parent / name
         destination.parent.mkdir(parents=True, exist_ok=True)
